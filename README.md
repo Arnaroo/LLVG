@@ -21,7 +21,7 @@ written from the document.
 | **Platforms** | Linux x86-64 (an AVX2 build and a baseline build); macOS 26 or newer on Apple Silicon |
 | **Interface** | a Model Context Protocol server (`llvg --mcp`, 64 tools) and a command line |
 | **Licences** | binaries CC BY-NC-ND 4.0; specification and scripts MIT; documentation CC BY 4.0 ([LICENSING.md](LICENSING.md)) |
-| **Cite** | [CITATION.cff](CITATION.cff) |
+| **Cite** | [CITATION.cff](CITATION.cff); Zenodo DOI [10.5281/zenodo.25124650](https://doi.org/10.5281/zenodo.25124650) (all versions) |
 
 The engine's source is closed and available to editors and reviewers on
 request. Everything an agent or a person touches is here: the interface and

@@ -41,3 +41,11 @@ authors:
     orcid: "https://orcid.org/0000-0001-8083-0204"
     affiliation: "IRL FAMSI (France Australia Mathematical Sciences and Interactions), CNRS and The Australian National University International Research Laboratory, Canberra, ACT, Australia"
     email: "alice.cleynen@cnrs.fr"
+doi: "10.5281/zenodo.25124650"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25124650"
+    description: "Zenodo concept DOI (all versions; resolves to the latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25124651"
+    description: "Zenodo DOI for LLVG 2.8.2 'Bewick' (this release)"
