@@ -1,0 +1,2296 @@
+{
+  "server": {
+    "name": "llvg",
+    "version": "2.8.2"
+  },
+  "protocolVersion": "2024-11-05",
+  "tools": [
+    {
+      "description": "Set the configurable default font families (sans/serif/mono) and CSS fallback chain used for all subsequently created components and canvases. Default sans is Liberation Sans (Arial-metric-compatible). Set before creating the canvas/components.",
+      "inputSchema": {
+        "properties": {
+          "fallback": {
+            "type": "string"
+          },
+          "mono": {
+            "type": "string"
+          },
+          "sans": {
+            "type": "string"
+          },
+          "serif": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "set_font"
+    },
+    {
+      "description": "Report the current font configuration.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "get_font"
+    },
+    {
+      "description": "Set the active design-token theme that the built-in primitive/icon factories (smallSubunit, largeSubunit, mrnaStrand, proteinBlob, modMark and the arrow/bracket/scale helpers) read as their default colours, type sizes, corner radii and stroke weights. Give 'preset' (aqua|slate|mono) to load a built-in palette, and/or override individual tokens: palette colours as #rrggbb hex (ink, muted, onFill, ssuFill, ssuEdge, ssuHead, ssuLabel, lsuFill, lsuEdge, lsuHead, lsuLabel, mrna, cap, codon, protein, mark, machinery = the muted body colour of grammar forms) and the mark-class accents used by annotation borders and leaders (clsM6A, clsPsi, clsRrna, clsTrna, clsReader, clsMito); the type ramp (fontXs, fontSm, fontMd, fontLg, fontXl); corner radii (radiusSm, radiusMd, radiusLg); stroke weights (strokeThin, strokeRegular, strokeBold). Tokens resolve when a factory runs, so set the theme BEFORE creating components; a colour passed explicitly to a factory still overrides the token. Rebuild other components to re-skin them after changing the theme; form components (component_add_form, grammar recipes) are rebuilt in place automatically.",
+      "inputSchema": {
+        "properties": {
+          "cap": {
+            "type": "string"
+          },
+          "clsM6A": {
+            "type": "string"
+          },
+          "clsMito": {
+            "type": "string"
+          },
+          "clsPsi": {
+            "type": "string"
+          },
+          "clsReader": {
+            "type": "string"
+          },
+          "clsRrna": {
+            "type": "string"
+          },
+          "clsTrna": {
+            "type": "string"
+          },
+          "codon": {
+            "type": "string"
+          },
+          "fontLg": {
+            "type": "number"
+          },
+          "fontMd": {
+            "type": "number"
+          },
+          "fontSm": {
+            "type": "number"
+          },
+          "fontXl": {
+            "type": "number"
+          },
+          "fontXs": {
+            "type": "number"
+          },
+          "ink": {
+            "type": "string"
+          },
+          "lsuEdge": {
+            "type": "string"
+          },
+          "lsuFill": {
+            "type": "string"
+          },
+          "lsuHead": {
+            "type": "string"
+          },
+          "lsuLabel": {
+            "type": "string"
+          },
+          "machinery": {
+            "type": "string"
+          },
+          "mark": {
+            "type": "string"
+          },
+          "mrna": {
+            "type": "string"
+          },
+          "muted": {
+            "type": "string"
+          },
+          "onFill": {
+            "type": "string"
+          },
+          "preset": {
+            "enum": [
+              "aqua",
+              "slate",
+              "mono"
+            ],
+            "type": "string"
+          },
+          "protein": {
+            "type": "string"
+          },
+          "radiusLg": {
+            "type": "number"
+          },
+          "radiusMd": {
+            "type": "number"
+          },
+          "radiusSm": {
+            "type": "number"
+          },
+          "ssuEdge": {
+            "type": "string"
+          },
+          "ssuFill": {
+            "type": "string"
+          },
+          "ssuHead": {
+            "type": "string"
+          },
+          "ssuLabel": {
+            "type": "string"
+          },
+          "strokeBold": {
+            "type": "number"
+          },
+          "strokeRegular": {
+            "type": "number"
+          },
+          "strokeThin": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "name": "set_theme"
+    },
+    {
+      "description": "Report the active design-token theme: its name, every semantic palette colour as #rrggbb hex, the type ramp, corner-radius scale and stroke-weight scale. Built-in presets are: aqua, slate, mono.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "get_theme"
+    },
+    {
+      "description": "Create (or reset) the master figure canvas with the given pixel size.",
+      "inputSchema": {
+        "properties": {
+          "height": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "type": "object"
+      },
+      "name": "canvas_create"
+    },
+    {
+      "description": "Create and register a reusable component (an id'd vector box with its own coordinate system) on the canvas.",
+      "inputSchema": {
+        "properties": {
+          "height": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "width": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "width",
+          "height"
+        ],
+        "type": "object"
+      },
+      "name": "component_create"
+    },
+    {
+      "description": "Add a text element to a component. Text is preserved as <text> (never outlined). Colours are #rrggbb hex.",
+      "inputSchema": {
+        "properties": {
+          "anchor": {
+            "enum": [
+              "start",
+              "middle",
+              "end"
+            ],
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_text"
+    },
+    {
+      "description": "Add a rectangle (optionally rounded/stroked) to a component.",
+      "inputSchema": {
+        "properties": {
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "h": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "rx": {
+            "type": "number"
+          },
+          "ry": {
+            "type": "number"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeWidth": {
+            "type": "number"
+          },
+          "w": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_rect"
+    },
+    {
+      "description": "Add a circle to a component.",
+      "inputSchema": {
+        "properties": {
+          "cx": {
+            "type": "number"
+          },
+          "cy": {
+            "type": "number"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "r": {
+            "type": "number"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeWidth": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "cx",
+          "cy",
+          "r"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_circle"
+    },
+    {
+      "description": "Add an ellipse to a component.",
+      "inputSchema": {
+        "properties": {
+          "cx": {
+            "type": "number"
+          },
+          "cy": {
+            "type": "number"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "rx": {
+            "type": "number"
+          },
+          "ry": {
+            "type": "number"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeWidth": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "cx",
+          "cy",
+          "rx",
+          "ry"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_ellipse"
+    },
+    {
+      "description": "Add a line to a component.",
+      "inputSchema": {
+        "properties": {
+          "dash": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeWidth": {
+            "type": "number"
+          },
+          "x1": {
+            "type": "number"
+          },
+          "x2": {
+            "type": "number"
+          },
+          "y1": {
+            "type": "number"
+          },
+          "y2": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_line"
+    },
+    {
+      "description": "Add a raw SVG path (d attribute) to a component. Optional 'transform' (an SVG transform string: translate/scale/rotate/matrix…) is baked into the path data so every renderer agrees; 'dash' (e.g. \"6,4\") dashes the stroke; 'fillRule' nonzero|evenodd governs multi-ring paths (use evenodd for path_boolean results with holes). Prefer shape_build / component_add_shape over hand-typed curves.",
+      "inputSchema": {
+        "properties": {
+          "d": {
+            "type": "string"
+          },
+          "dash": {
+            "type": "string"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "fillRule": {
+            "enum": [
+              "nonzero",
+              "evenodd"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeOpacity": {
+            "type": "number"
+          },
+          "strokeWidth": {
+            "type": "number"
+          },
+          "transform": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "d"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_path"
+    },
+    {
+      "description": "Enumerate the registered parametric shape generators (Redouté): ellipse, roundedRect, blob (organic lobed silhouette), superellipse, wave (sinusoidal strand), ribbon (band around a path), sector (pie slice / annular wedge), annulus, roundedPolygon, regularPolygon (n-gon or star), arc, dotsAlong (beads along a path), bubble (callout box with tail), hullZone (padded convex hull of points), lobes (silhouette union of ellipses). Returns each shape's name, summary and typed parameters (name:num|text = default: doc). Feed a name + params to shape_build (path data only) or component_add_shape (draw it). Angles are degrees, −90 = 12 o'clock, clockwise positive (y-down).",
+      "inputSchema": {
+        "properties": {
+          "shape": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "shape_list"
+    },
+    {
+      "description": "Build a registered shape (see shape_list) and return its SVG path data WITHOUT drawing it, to combine with path_boolean or to draw with component_add_path (which can transform it). Params nested under 'params' or as siblings; unspecified params take defaults. Returns JSON {d, bbox:[x,y,w,h], length}.",
+      "inputSchema": {
+        "properties": {
+          "params": {
+            "type": "object"
+          },
+          "precision": {
+            "type": "number"
+          },
+          "shape": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shape"
+        ],
+        "type": "object"
+      },
+      "name": "shape_build"
+    },
+    {
+      "description": "Draw a registered shape (see shape_list) into a component as one path, in the component's local coordinates. Params nested under 'params' or as siblings. Style: fill (#rrggbb or \"none\"; closed shapes default to a light grey, open ones (wave, arc) to none) + fillOpacity, stroke (#rrggbb or \"none\"; open shapes default to a 2 px ink stroke) + strokeOpacity + strokeWidth, dash (e.g. \"6,4\"), fillRule nonzero|evenodd (annulus, lobes and dotsAlong are multi-ring), and an optional 'transform' (SVG transform string) baked into the geometry. Returns the drawn path's bbox in local coordinates.",
+      "inputSchema": {
+        "properties": {
+          "dash": {
+            "type": "string"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "fillRule": {
+            "enum": [
+              "nonzero",
+              "evenodd"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "shape": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeOpacity": {
+            "type": "number"
+          },
+          "strokeWidth": {
+            "type": "number"
+          },
+          "transform": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shape"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_shape"
+    },
+    {
+      "description": "Combine two closed paths: op union | intersection | difference (a minus b). Operands are SVG path data (from shape_build or hand-written); every closed subpath is a ring. Single-ring operands and unions are computed in-process (Greiner and Hormann on flattened polygons, 'tolerance' default 0.25); multi-ring intersections/differences and degenerate contacts go to the Inkscape engine as the authoritative fallback (fallback:false disables it). Returns JSON {d, rings, area, engine}. Draw the result with component_add_path, fillRule evenodd when rings > 1.",
+      "inputSchema": {
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "fallback": {
+            "type": "boolean"
+          },
+          "op": {
+            "enum": [
+              "union",
+              "intersection",
+              "difference"
+            ],
+            "type": "string"
+          },
+          "precision": {
+            "type": "number"
+          },
+          "tolerance": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "op"
+        ],
+        "type": "object"
+      },
+      "name": "path_boolean"
+    },
+    {
+      "description": "Draw a zone fitted around placed content: the convex hull of the listed nodes'/instances' ink outlines grown by 'pad' (default 16) with round corners, as a canvas-sized component at the origin, the inverse of a fixed-size phase_zone. 'nodes' are scene node ids or instance ids. Style: fill/fillOpacity (default a translucent tint), stroke/strokeOpacity/strokeWidth, cornerStep (degrees per corner point); 'z' default -20 (behind content); optional 'title' along the top edge (titleSize, titleColor); 'id' names the zone; rebuild under the same id after moving members. Declares a 'centroid' port. Returns node, instance, hull point count and bbox.",
+      "inputSchema": {
+        "properties": {
+          "cornerStep": {
+            "type": "number"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pad": {
+            "type": "number"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "strokeOpacity": {
+            "type": "number"
+          },
+          "strokeWidth": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "titleColor": {
+            "type": "string"
+          },
+          "titleSize": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "nodes"
+        ],
+        "type": "object"
+      },
+      "name": "scene_zone"
+    },
+    {
+      "description": "Embed a raster image (micrograph, heatmap, photo) inline as a base64 data-URI <image> inside a component, so it composites under the vector overlay when the component is placed. Provide either a file 'path' (read and base64-encoded server-side) or a ready 'base64' string with optional 'mime'. Size with w/h in component coordinates.",
+      "inputSchema": {
+        "properties": {
+          "base64": {
+            "type": "string"
+          },
+          "h": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "opacity": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          },
+          "preserveAspect": {
+            "type": "boolean"
+          },
+          "w": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "w",
+          "h"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_image"
+    },
+    {
+      "description": "Rasterise a component in isolation to a PNG (its own coordinate box). inline:true also returns the PNG in the tool result as an image, saving a separate file read.",
+      "inputSchema": {
+        "properties": {
+          "backend": {
+            "description": "librsvg in-process (default), or the rsvg-convert / resvg CLI",
+            "enum": [
+              "librsvg",
+              "rsvg",
+              "resvg"
+            ],
+            "type": "string"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "inline": {
+            "type": "boolean"
+          },
+          "out": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "component_render"
+    },
+    {
+      "description": "Measure a component's ink bounding box in user units (in-process librsvg geometry).",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "component_bbox"
+    },
+    {
+      "description": "Give a component an elevation drop shadow: wrap everything already drawn into it in a single portable SVG drop-shadow filter (feGaussianBlur->feOffset->feFlood->feMerge), so the whole component lifts off the page as a unit. Call AFTER adding the component's marks. With no offset/blur/colour given it uses the active theme's elevation token (set_theme to restyle it); override per call with dx, dy (offset px), blur (stdDeviation), color (#rrggbb) and colorOpacity (0..1). Re-applying stacks another shadow, so call once.",
+      "inputSchema": {
+        "properties": {
+          "blur": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "colorOpacity": {
+            "type": "number"
+          },
+          "dx": {
+            "type": "number"
+          },
+          "dy": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "component_shadow"
+    },
+    {
+      "description": "Declare a named connection point ('port') on a component, in LOCAL component coordinates (e.g. a ribosome A-site at x,y). Custom ports are addressable alongside the nine automatic box anchors (nw n ne w c e sw s se) derived from the ink bbox. Ports are how the composition layer pins and connects elements without hand-computed canvas coordinates. Give 'facing' (or dx, dy) to make the port a frame that scene_attach can dock onto.",
+      "inputSchema": {
+        "properties": {
+          "dx": {
+            "type": "number"
+          },
+          "dy": {
+            "type": "number"
+          },
+          "facing": {
+            "description": "optional facing: up | down | left | right | degrees (0 right, 90 down, -90 up); makes the port a frame for scene_attach",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "port": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "port",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "name": "component_port"
+    },
+    {
+      "description": "Place an instance of a registered component on the canvas (translate + scale + rotate + z-order). Returns the instance id.",
+      "inputSchema": {
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "opacity": {
+            "type": "number"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "component",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "name": "canvas_place"
+    },
+    {
+      "description": "Place a component as a named scene node above canvas_place. Either give x,y for a direct placement, OR give pinPort + targetX,targetY to pin that port (custom port or box anchor) onto a canvas point; the node's translation is solved so the port lands exactly on the target. Returns the node id and the emitted canvas instance id. Foundation of intent-based composition (no hand coordinates).",
+      "inputSchema": {
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "opacity": {
+            "type": "number"
+          },
+          "pinPort": {
+            "type": "string"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "targetX": {
+            "type": "number"
+          },
+          "targetY": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "type": "object"
+      },
+      "name": "scene_node"
+    },
+    {
+      "description": "Lay out several components at once on a deterministic spine: declare the SHAPE (row, column, or ring) and the members, and the engine computes each position so you never hand-type coordinates. Each member is pinned by a port (default its centre 'c') onto its computed point. row/column use x,y (first point) + gap (centre-to-centre step); ring uses cx,cy,radius with startDeg (default -90 = 12 o'clock), sweepDeg (default 360 = closed ring), clockwise. Per-member overrides: node id, scale, rot, z, opacity, pinPort. Returns the node->instance bindings. This is the layout layer (no constraint solving yet).",
+      "inputSchema": {
+        "properties": {
+          "clockwise": {
+            "type": "boolean"
+          },
+          "cx": {
+            "type": "number"
+          },
+          "cy": {
+            "type": "number"
+          },
+          "gap": {
+            "type": "number"
+          },
+          "members": {
+            "items": {
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "node": {
+                  "type": "string"
+                },
+                "opacity": {
+                  "type": "number"
+                },
+                "pinPort": {
+                  "type": "string"
+                },
+                "rot": {
+                  "type": "number"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "component"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "row",
+              "column",
+              "ring"
+            ],
+            "type": "string"
+          },
+          "pinPort": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number"
+          },
+          "startDeg": {
+            "type": "number"
+          },
+          "sweepDeg": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "mode",
+          "members"
+        ],
+        "type": "object"
+      },
+      "name": "scene_arrange"
+    },
+    {
+      "description": "Constraint-solved layout (the full solver). Declare 'nodes' (each a component with fixed scale/rot/z/opacity) and a set of 'constraints' over their ports; the engine solves the node TRANSLATIONS so every constraint is met, then emits one placement per node. Goes beyond scene_arrange: it handles relations the deterministic spine cannot, e.g. mixed equalities and inequalities, alignment, equal spacing, ordering and containment. Each constraint is either a PIN (node.port on one axis op a fixed value; kind:'pin', fields node, port, axis x|y, op eq|le|ge, value) or a RELATION between two ports (nodeA.portA minus nodeB.portB on one axis op offset; kind:'rel', fields nodeA, portA, nodeB, portB, axis, op, offset). 'op' is eq|le|ge; 'strength' is required|strong|medium|weak (default required) or a number; unconstrained nodes stay at the origin via a weak stay. Ports are custom ports or the nine box anchors. kind defaults to 'pin' unless nodeB is given. Returns each node->instance binding and its solved (x,y).",
+      "inputSchema": {
+        "properties": {
+          "constraints": {
+            "items": {
+              "properties": {
+                "axis": {
+                  "enum": [
+                    "x",
+                    "y"
+                  ],
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "pin",
+                    "rel"
+                  ],
+                  "type": "string"
+                },
+                "node": {
+                  "type": "string"
+                },
+                "nodeA": {
+                  "type": "string"
+                },
+                "nodeB": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "number"
+                },
+                "op": {
+                  "enum": [
+                    "eq",
+                    "le",
+                    "ge"
+                  ],
+                  "type": "string"
+                },
+                "port": {
+                  "type": "string"
+                },
+                "portA": {
+                  "type": "string"
+                },
+                "portB": {
+                  "type": "string"
+                },
+                "strength": {},
+                "value": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "node": {
+                  "type": "string"
+                },
+                "opacity": {
+                  "type": "number"
+                },
+                "rot": {
+                  "type": "number"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "component"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "nodes"
+        ],
+        "type": "object"
+      },
+      "name": "scene_layout"
+    },
+    {
+      "description": "Resolve a port of a placed instance to absolute canvas coordinates. 'port' is either a custom port declared with component_port or one of the nine box anchors (nw n ne w c e sw s se). The returned point lands on the rendered ink, accounting for the instance's translate/scale/rotate. Accepts either instanceId (canvas placement) or node (scene node id).",
+      "inputSchema": {
+        "properties": {
+          "instanceId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "port": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "port"
+        ],
+        "type": "object"
+      },
+      "name": "port_query"
+    },
+    {
+      "description": "Route a connector (arrow/edge) between two resolved ports, so it tracks the solved/placed positions instead of hand-drawn coordinates. Endpoints are addressed as from/to (a scene node id OR a canvas instance id) plus fromPort/toPort (a custom port or one of the nine box anchors nw n ne w c e sw s se). 'kind' is straight (default), elbow (orthogonal Z), or curved (bowed quadratic Bezier; 'bow' is the perpendicular offset, default 24, use negative to bow the other way; elbowHorizontalFirst toggles the elbow leg order). Arrowheads: arrowEnd (default true), arrowStart (default false), with headLen/headW. Optional 'label' drawn at the route midpoint (labelSize, labelColor). 'color'/'width' style the shaft; 'z' is the draw order (default 50, above default-0 nodes); 'id' names the connector component/node (auto if omitted). The connector is emitted as an ordinary component placed at the canvas origin; the render/export tail is untouched. Build connectors AFTER placing/solving; scene_retrack rebuilds them after a re-solve. trimToInk:true (Redouté) stops the route at the endpoints' ink outlines instead of the port points (e.g. connect two centres and the arrow runs edge to edge), leaving trimGap (default 2) of clearance. 'dash' (e.g. \"6,4\") dashes the shaft: the brief's dashed = proposed, circularisation bridges, coordination arrows. Returns the connector id, its two resolved ports and, when trimmed, the drawn endpoints.",
+      "inputSchema": {
+        "properties": {
+          "arrowEnd": {
+            "type": "boolean"
+          },
+          "arrowStart": {
+            "type": "boolean"
+          },
+          "bow": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "dash": {
+            "type": "string"
+          },
+          "elbowHorizontalFirst": {
+            "type": "boolean"
+          },
+          "from": {
+            "type": "string"
+          },
+          "fromPort": {
+            "type": "string"
+          },
+          "headLen": {
+            "type": "number"
+          },
+          "headW": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "straight",
+              "elbow",
+              "curved"
+            ],
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "labelColor": {
+            "type": "string"
+          },
+          "labelSize": {
+            "type": "number"
+          },
+          "to": {
+            "type": "string"
+          },
+          "toPort": {
+            "type": "string"
+          },
+          "trimGap": {
+            "type": "number"
+          },
+          "trimToInk": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "from",
+          "fromPort",
+          "to",
+          "toPort"
+        ],
+        "type": "object"
+      },
+      "name": "scene_connect"
+    },
+    {
+      "description": "Enumerate the registered semantic recipes, the intent-level vocabulary one level above components. A recipe assembles a parameterised, themed composite (built from primitives + ports + layout + connectors) into a single named component with declared connection ports, so you author by intent (build a 'ribosome_with_sites') instead of hand-placing every shape. Returns each recipe's name, one-line summary, and typed parameters (name:kind, kind one of num|text|color|flag, with its default). The core set is ribosome_with_sites, mrna_track, phase_zone and callout; the list also includes any recipe registered at runtime. Feed a name + params to recipe_build.",
+      "inputSchema": {
+        "properties": {
+          "recipe": {
+            "type": "string"
+          },
+          "source": {
+            "description": "with recipe: also print a grammar recipe's document, to copy and adapt",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "recipe_list"
+    },
+    {
+      "description": "Assemble a registered recipe (see recipe_list) into a new component named 'id', registered on the canvas ready for canvas_place / scene_node / scene_arrange / scene_layout, exactly like component_create but it draws the whole themed composite and declares its semantic ports for you. Requires a canvas (canvas_create) first. Give the recipe 'recipe' name and its parameters either nested under 'params' or as sibling keys; unspecified params take the recipe's defaults. Numbers/text/flags map directly; colour params take a #rrggbb hex (with optional <key>Opacity 0..1). Colours and sizes default to the active theme tokens, so set_theme before building to restyle. Returns the component id, its size and the names of the ports it declared (e.g. esite/psite/asite/mrna5/mrna3 for ribosome_with_sites) for use with port_query / scene_connect.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "recipe": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipe",
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "recipe_build"
+    },
+    {
+      "description": "Read the scene back: the ground truth of what exists, for use after a context compaction or before any correction. Returns compact JSON: canvas size + active theme; every placed instance with its instance id, the scene node bound to it (if any), component, x/y/scale/rot/z/opacity, measured ink bbox on the canvas [x,y,w,h], custom port names, and for connectors their from/to refs; and every registered component with size, element/text counts, ports and how many times it is placed. 'filter' keeps only entries whose ids contain the substring; components:false omits the component table.",
+      "inputSchema": {
+        "properties": {
+          "components": {
+            "type": "boolean"
+          },
+          "filter": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "scene_describe"
+    },
+    {
+      "description": "Correct a placed element in place: the correct half of see→correct. Address it by 'instance' (canvas instance id) or 'node' (scene node id). Give any of x, y (absolute), dx, dy (nudge), scale, rot, z, opacity; or 'component' to swap in another registered component definition; or pinPort + targetX/targetY to re-pin a port (custom or nw/n/ne/w/c/e/sw/s/se) onto a canvas point. Geometry is never re-emitted; only the transform changes. By default (retrack:true) every connector attached to the element is rebuilt so its arrows follow. Returns the new transform and the connectors re-tracked.",
+      "inputSchema": {
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "dx": {
+            "type": "number"
+          },
+          "dy": {
+            "type": "number"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "opacity": {
+            "type": "number"
+          },
+          "pinPort": {
+            "type": "string"
+          },
+          "retrack": {
+            "type": "boolean"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "targetX": {
+            "type": "number"
+          },
+          "targetY": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "name": "instance_update"
+    },
+    {
+      "description": "Remove a placed element by 'instance' (canvas instance id) or 'node' (scene node id). With cascade (default true) every connector attached to it is removed too; with cascade:false those connectors stay and canvas_lint reports them as dangling. The component definition stays registered (component_remove drops that). Returns the instance ids removed.",
+      "inputSchema": {
+        "properties": {
+          "cascade": {
+            "type": "boolean"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "instance_remove"
+    },
+    {
+      "description": "Drop a registered component definition. Refuses while instances of it are placed unless force:true, which removes those placements (and, by cascade, the connectors attached to them). Note: component_create / recipe_build with an EXISTING id replace the definition in place and every placed instance picks up the new body, so rebuild-in-place needs no remove; follow it with scene_retrack if ports moved.",
+      "inputSchema": {
+        "properties": {
+          "force": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "component_remove"
+    },
+    {
+      "description": "Rebuild connectors so they land on their endpoints' CURRENT ports: after a re-solve (scene_layout), after rebuilding a component in place, or after moving several nodes (instance_update already re-tracks the node it moved). Give 'ref' (a node or instance id) to re-track only the connectors attached to it, or nothing to re-track all. Rebuilding is idempotent: a connector keeps its id and single placement. Returns the connector ids rebuilt and any that could not be (missing endpoints).",
+      "inputSchema": {
+        "properties": {
+          "ref": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "scene_retrack"
+    },
+    {
+      "description": "Measure the figure for defects instead of eyeballing a render; read the list, then correct with instance_update / scene_retrack / rebuilds. Checks: ink off the canvas (error); dangling connectors whose endpoint was removed (error); partial overlaps between elements (warn; full containment such as a zone behind a ribosome is NOT reported); text colliding with another element's ink or with other text (warn); text too small at the target print width (warn; printWidthMm default 170, minPt default 6); a connector whose route passes over an element at or above its endpoints' z (warn; lower-z backgrounds are ignored); text overflowing its component box (info); callouts whose 'tip' port nothing connects to (info); large fills indistinguishable in greyscale print (info); large fills that merge under simulated colour vision deficiency, protanopia, deuteranopia or tritanopia (warn; the Okabe and Ito palette series take by default passes); empty components (warn); with a page frame, lines thinner than the journal asks at the printed size (line-too-thin), a photograph printing below the resolution it asks (image-resolution) and a figure taller than it allows (page-too-tall), all warn. Returns JSON: summary counts + findings (severity, kind, subject, detail, bbox). Toggle groups with text/overlaps/connectors/colours booleans; maxPerKind caps each kind (default 25).",
+      "inputSchema": {
+        "properties": {
+          "colours": {
+            "type": "boolean"
+          },
+          "connectors": {
+            "type": "boolean"
+          },
+          "maxPerKind": {
+            "type": "number"
+          },
+          "minPt": {
+            "type": "number"
+          },
+          "overlaps": {
+            "type": "boolean"
+          },
+          "printWidthMm": {
+            "type": "number"
+          },
+          "text": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "canvas_lint"
+    },
+    {
+      "description": "Render the canvas with a diagnostic overlay: every instance's ink bbox (blue dashed; connectors orange) labelled with its node/instance id, custom ports as magenta dots with names, and canvas_lint findings highlighted in red with their kind. The PNG is returned INLINE by default (inline:false only writes the file), so one call shows what is where and what is wrong. Options: out path, dpi (default 96), backend rsvg|resvg, lint (default true), ports (default true), labels (default true), plus the canvas_lint knobs printWidthMm/minPt.",
+      "inputSchema": {
+        "properties": {
+          "backend": {
+            "description": "librsvg in-process (default), or the rsvg-convert / resvg CLI",
+            "enum": [
+              "librsvg",
+              "rsvg",
+              "resvg"
+            ],
+            "type": "string"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "inline": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "boolean"
+          },
+          "lint": {
+            "type": "boolean"
+          },
+          "minPt": {
+            "type": "number"
+          },
+          "out": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "boolean"
+          },
+          "printWidthMm": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "name": "canvas_render_debug"
+    },
+    {
+      "description": "Measure a wrapped rich-text block WITHOUT drawing it (line count and block width/height at a font size and maximum width), to size boxes and choose widths. Markup: **bold**, *italic*, ^{superscript}, _{subscript}, {#rrggbb:coloured}; a newline forces a break; \\* escapes a marker. Returns JSON {lines:[plain lines], width, height, lineHeight, ascent, descent}.",
+      "inputSchema": {
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "lineHeight": {
+            "type": "number"
+          },
+          "maxWidth": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "label_measure"
+    },
+    {
+      "description": "Add wrapped rich text to a component: words are measured (Cairo) and filled greedily into lines no wider than maxWidth (0 = never wrap; explicit newlines still break), emitted as one <text> of <tspan> lines; text stays text and lint measures the block. (x, y) anchors the first line's vertical middle; anchor start|middle|end; fontSize (default theme fontSm); fill (default theme ink); lineHeight factor (default 1.25). Markup as in label_measure. Returns the line count and the block's box in local coordinates.",
+      "inputSchema": {
+        "properties": {
+          "anchor": {
+            "enum": [
+              "start",
+              "middle",
+              "end"
+            ],
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lineHeight": {
+            "type": "number"
+          },
+          "maxWidth": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_label"
+    },
+    {
+      "description": "Lay text along a path (arc labels, curved captions) one rotated glyph at a time, the portable form, since librsvg does not draw SVG textPath. 'd' is the guide path (its first subpath is used; e.g. shape_build arc); 'at' is where the text anchor lands along it (0..1, default 0.5); anchor start|middle|end; 'rise' lifts the text above the path in px (negative = below; default 0.6 × fontSize); fontSize, fill, bold, italic, family. Returns the glyph count.",
+      "inputSchema": {
+        "properties": {
+          "anchor": {
+            "enum": [
+              "start",
+              "middle",
+              "end"
+            ],
+            "type": "string"
+          },
+          "at": {
+            "type": "number"
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "d": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "italic": {
+            "type": "boolean"
+          },
+          "rise": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "d"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_text_on_path"
+    },
+    {
+      "description": "Place a callout WITHOUT hand coordinates: builds the 'annotation' recipe (wrapped rich 'text', optional bold 'title', border coloured by 'class' m6A|psi|rRNA|tRNA|reader|mito or an explicit 'accent', style outline|solid, max text width 'w' default 150, pad, fontSize, tipLen, tipW, rx, shadow, fill) and pins its tail tip 'distance' px (default 18) from a 'port' of the 'target' (node or instance id). Eight directions at up to three distances are scored against the MEASURED ink of every element, label and connector (a zone fully behind the bubble is free; the target counts double; text triple; a crossed connector 400); the first collision-free spot in preference order wins, else the least-bad. Default port = the box anchor facing the chosen direction (e.g. 'ne'); give a custom port such as 'asite' or 'm0' to anchor a feature. 'prefer' orders directions (n ne e se s sw w nw); 'leader' auto|always|never draws a leader from the tip to the target, trimmed at the ink, when the bubble had to move out (auto); leaders re-track with scene_retrack. 'id' names the node (auto ann<N>); 'z' default 60. Returns JSON {node, instance, dir, port, tipSide, level, score, tip, box, leader}. Batch form: scene_annotate_all.",
+      "inputSchema": {
+        "properties": {
+          "accent": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "number"
+          },
+          "fill": {
+            "type": "string"
+          },
+          "fillOpacity": {
+            "type": "number"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "leader": {
+            "enum": [
+              "auto",
+              "always",
+              "never"
+            ],
+            "type": "string"
+          },
+          "lineHeight": {
+            "type": "number"
+          },
+          "pad": {
+            "type": "number"
+          },
+          "port": {
+            "type": "string"
+          },
+          "prefer": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rx": {
+            "type": "number"
+          },
+          "shadow": {
+            "type": "boolean"
+          },
+          "style": {
+            "enum": [
+              "outline",
+              "solid"
+            ],
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "tipLen": {
+            "type": "number"
+          },
+          "tipW": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "w": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "target",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "scene_annotate"
+    },
+    {
+      "description": "Place several callouts in one pass: 'items' is an array of scene_annotate argument objects placed in order (most important first); each placed callout becomes an obstacle for the next. Returns a JSON array of scene_annotate results.",
+      "inputSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "name": "scene_annotate_all"
+    },
+    {
+      "description": "Search the bundled open-licence asset index (11,658 SVGs: Bioicons (cell biology, molecular parts, lab items); Lucide + Bootstrap (UI/arrow icons); PhyloPic (organism silhouettes); Twemoji). Full-text over name/keywords/collection/category; tokens are AND-ed (hyphens fine). 'licence' safe (CC0 / public domain / MIT / ISC / BSD: no attribution needed), attribution (adds CC-BY; credit required, captured by asset_place), all (adds CC-BY-SA and unknown; avoid for restrictively licensed figures). 'collection' restricts (Bioicons, Lucide, Bootstrap Icons, PhyloPic, Twemoji). Returns JSON rows {id, name, collection, category, license, licenceClass, path}. Feed an id to asset_place.",
+      "inputSchema": {
+        "properties": {
+          "collection": {
+            "type": "string"
+          },
+          "licence": {
+            "enum": [
+              "safe",
+              "attribution",
+              "all"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          },
+          "raster": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "asset_search"
+    },
+    {
+      "description": "Import an asset as a component: give 'asset' (an index id from asset_search) or 'path' (any SVG file; a relative name starts at the server's working directory), a component 'id', and the box w × h to fit it into (aspect preserved, centred). The SVG is made self-contained and inert: prolog, comments, metadata and editor namespaces stripped; a DOCTYPE's entities expanded (Illustrator's &ns_ai;; external entities are never read); scripts, event handlers, animation, <foreignObject> and every reference out of the file (http:, file:, javascript:) removed; its style sheet's class, type, id and * rules inlined; currentColor resolved; every id prefixed with the component id (references rewritten); then wrapped in one transformed <g>. What was removed is listed in 'warnings'. 'fit': ink (default: the measured drawing fills the box; Inkscape pages and drawings often disagree) or viewBox (the declared page, clipped to it). 'recolour': none (as drawn) | ink (a silhouette in the ink colour) | mono (greys of equal lightness) | #rrggbb (all fills that colour; white stays white). The component gets the nine box anchors as ports; measure with component_bbox, add ports with component_port, place with scene_node. The attribution line is recorded in the canvas credits (canvas_credits). Returns JSON {component, w, h, elements, viewBox, scale, warnings, credit}.",
+      "inputSchema": {
+        "properties": {
+          "asset": {
+            "type": "number"
+          },
+          "fit": {
+            "enum": [
+              "ink",
+              "viewBox"
+            ],
+            "type": "string"
+          },
+          "h": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "keepText": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "recolour": {
+            "type": "string"
+          },
+          "w": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "w",
+          "h"
+        ],
+        "type": "object"
+      },
+      "name": "asset_place"
+    },
+    {
+      "description": "The attribution lines of every asset placed from the index (one per asset), for the figure legend or acknowledgements.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "canvas_credits"
+    },
+    {
+      "description": "Fold placed elements into ONE reusable component: 'nodes' (node or instance ids) are re-emitted under their placement transforms relative to the group's origin (nothing is redrawn), the members' placements are removed, and the group is placed where they were (z = the lowest member's). Every member port and box anchor becomes a group port named <member>.<port> (e.g. R.asite, F1.e), connectors attached to members are re-addressed to the group and re-tracked, and later scene_connect / scene_annotate / port_query can use those ports. The group is a normal component: place it again elsewhere for a repeated motif. Returns JSON {node, instance, members, ports, retracked}.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "nodes"
+        ],
+        "type": "object"
+      },
+      "name": "scene_group"
+    },
+    {
+      "description": "Register a recipe at runtime. PREFERRED: 'grammar' = a form document (see form_build) plus 'name' and 'summary'; the document is trial-built with its defaults and rejected with located errors if it fails; its params become recipe params; recipe_list recipe:<name> source:true prints any grammar recipe's document to copy and adapt. LEGACY: a JSON 'spec'; it then appears in recipe_list and builds with recipe_build like a baked one, reading the active theme. Spec: {name, summary, params:[{name, kind num|text|flag|color, default, doc}], width, height, draw:[ops]}. Numbers may be expressions: \"$w/2 - 4\", \"token:fontMd\" (theme numbers: fontXs..fontXl, radiusSm/Md/Lg, strokeThin/Regular/Bold), + − * / and parentheses. Texts substitute ${param}. Colours: \"#hex\", \"none\", \"token:<palette>\" (ink, muted, onFill, ssuFill, lsuFill, mrna, cap, codon, protein, mark, clsM6A … clsMito), \"class:<mark class or $param>\", \"$param\" (a color param); \"<key>Opacity\" sets alpha. Ops: shape {shape, params, fill, stroke, strokeWidth, dash, fillRule, transform}; rect {x,y,w,h,rx,ry,fill,stroke,strokeWidth}; circle {cx,cy,r,…}; ellipse {cx,cy,rx,ry,…}; line {x1,y1,x2,y2,stroke,strokeWidth,dash}; path {d,transform,fill,stroke,strokeWidth,dash,fillRule}; text {text,x,y,size,fill,anchor,weight,style,rotate}; label {text,x,y,maxWidth,size,fill,anchor,lineHeight} (wrapped rich markup); port {name,x,y}; shadow. The spec is trial-built with default params and rejected with a list of problems if any op fails.",
+      "inputSchema": {
+        "properties": {
+          "grammar": {
+            "description": "a form document (form_build grammar); its param statements become the recipe's parameters; params named scale and layer are honoured",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "spec": {
+            "type": "object"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "recipe_define"
+    },
+    {
+      "description": "Rasterise the whole canvas (or one placed instance, uncropped) to PNG at dpi (default 96 = 1 px per unit; 192 doubles the pixel size, for inspecting detail). inline:true also returns the PNG in the tool result as an image, saving a separate file read.",
+      "inputSchema": {
+        "properties": {
+          "backend": {
+            "description": "librsvg in-process (default), or the rsvg-convert / resvg CLI",
+            "enum": [
+              "librsvg",
+              "rsvg",
+              "resvg"
+            ],
+            "type": "string"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "inline": {
+            "type": "boolean"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "canvas_render"
+    },
+    {
+      "description": "True crop-to-bbox render of one placed instance (measured via in-process librsvg). inline:true also returns the PNG in the tool result as an image.",
+      "inputSchema": {
+        "properties": {
+          "backend": {
+            "description": "librsvg in-process (default), or the rsvg-convert / resvg CLI",
+            "enum": [
+              "librsvg",
+              "rsvg",
+              "resvg"
+            ],
+            "type": "string"
+          },
+          "inline": {
+            "type": "boolean"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "instanceId"
+        ],
+        "type": "object"
+      },
+      "name": "canvas_render_selection"
+    },
+    {
+      "description": "Write the assembled canvas as a strict SVG 1.1 file. symbols:true defines each component placed more than once as a <symbol> and places <use> instances (smaller files; renders identically).",
+      "inputSchema": {
+        "properties": {
+          "out": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "canvas_save_svg"
+    },
+    {
+      "description": "Build a FORM DOCUMENT (the visual grammar) and report what it made without touching the canvas: component size, the document-origin offset, every named part with its box, each draw's class and treatment, ports with facings, cubic-segment count, timing and warnings; errors carry line and column. inline:true (default) returns a PNG of the form alone. Iterate on a shape here, then component_add_form or recipe_define it. GRAMMAR, one statement per line (// comments): param NAME = default \"doc\" | NAME = field (a named part) | draw FIELD [as CLASS] [with key=value ...] [layer L] [when COND] | text \"...${p}...\" at POINT [as CLASS] [anchor start|middle|end] [size N] [when COND] | port NAME at POINT [facing up|down|left|right|out|in|DEG]. FIELDS: circle(cx,cy,r) ellipse(cx,cy,rx,ry) box(cx,cy,w,h,r) rect(x,y,w,h,r) capsule(x1,y1,x2,y2,r) halfplane(x,y,nx,ny) polygon(x1,y1,...) path(\"d\") shape(\"blob\", rx=40, ...); union/inter/sub(a,b,...); blend/clip/carve(k,a,b,...) = union/intersection/subtraction with fillet radius k (the soft joins of illustration); offset(a,d) shell(a,w) move(a,dx,dy) rotate(a,deg) scale(a,s) mirror(a,x=0) reflect(a,y=0) array(a,n,dx,dy) radial(a,n,cx,cy) wobble(a,amp). POINTS: (x,y) centre(p) centroid(p) surface(p,deg) hit(p,x,y,deg) top/bottom/left/right(p), POINT + (dx,dy). NUMBERS: + - * / $param sin cos (degrees) sqrt min max clamp; conditions == != < > and or not. Angles: 0 right, 90 down, -90 up. CLASSES are style-sheet names (protein, factor, factor.gtpase, ribosome, ribosome.site, cap, rna, trna, gtp, mod.m6A, mod.psi, label, label.part, ...; style_get lists them). Items without a layer belong to layer back.",
+      "inputSchema": {
+        "properties": {
+          "doc": {
+            "type": "string"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "inline": {
+            "type": "boolean"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "scale": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "doc"
+        ],
+        "type": "object"
+      },
+      "name": "form_build"
+    },
+    {
+      "description": "Draw a form document (see form_build for the grammar) into a component. A NEW id creates the component sized to the form and remembers how it was made, so style_set and set_theme restyle it in place later; an EXISTING id gets the form drawn into it with the document origin at (x, y), or, with replace:true, is REBUILT in place (a new body under the same id: placements keep their transforms, ports added later survive, and connectors and strands attached to it re-track). The document's ports (with facings) become component ports, and a new form component also answers SURFACE PORTS on demand: 'part@deg' (a named part) or '@deg' (the whole drawn form) resolve to the outermost boundary point in that direction with the outward normal as its facing, usable wherever a port is (port_query, scene_node pins, scene_connect, scene_attach). params {name: value}; scale (geometry only: strokes and text keep their sizes); layer (all | back | front | ...: build a front and a back component to thread a strand between them). Returns JSON {component, w, h, offset, parts, draws, ports, segments, elements, ms, warnings}.",
+      "inputSchema": {
+        "properties": {
+          "doc": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "replace": {
+            "type": "boolean"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "doc"
+        ],
+        "type": "object"
+      },
+      "name": "component_add_form"
+    },
+    {
+      "description": "Set style-sheet rules: how every form of a semantic class is inked, figure-wide. 'rules' maps a class (a dot path: ribosome, ribosome.site.active, mod.m6A, label.part ...) to any of: treatment (flat | outline | soft | lit | line | hatch | ghost | none; soft = fill + rim shade + highlight + same-hue outline; lit = one radial gradient from the fill, lit from 'light', + outline; hatch for greyscale print; ghost = translucent + dashed for proposed), light (degrees the light comes from, e.g. -135 = upper left, or off: set on default, it turns every soft class lit), shine, shade (0…1), fill, stroke (omit: the fill darkened by 'ink'), strokeWidth, ink, rim, highlight, highlightOpacity, opacity, dash, hatchAngle, hatchGap; for text classes fontSize, fontWeight, fontStyle, textColor, fontFamily (e.g. \"Liberation Mono\" for a sequence); for arrow classes head (its length), width, ends, endCap and startCap (head | tee | dot | none). Colours: #rrggbb | none | token:<palette> (token:machinery, token:clsM6A ...) | class:<m6A|psi|rRNA|tRNA|reader|mito> | @<class> (that class's fill) | lighten(c,t) | darken(c,t) | mix(a,b,t) | alpha(c,a). A class inherits from each dot-prefix and from default; the house rules follow the active theme. reset:true clears earlier overrides first; restyle (default true) rebuilds every form and grammar-recipe component in place (placements and connectors untouched). A rule whose colours do not parse is rejected with the reason.",
+      "inputSchema": {
+        "properties": {
+          "reset": {
+            "type": "boolean"
+          },
+          "restyle": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "name": "style_set"
+    },
+    {
+      "description": "Read the style sheet. With 'class': the fully resolved style (treatment, colours as hex, widths, text settings) and the chain of classes it inherits from. Without: every known class with its treatment and fill (text classes with size, weight, colour), user overrides marked.",
+      "inputSchema": {
+        "properties": {
+          "class": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "style_get"
+    },
+    {
+      "description": "Draw a STRAND through waypoints with a brush: mRNA, DNA, peptide chains, membranes, flow arrows, links. Waypoints are 'from', optional 'via' [...], 'to', each \"node.port\" (any port, incl. surface ports part@deg and strand ports @t), \"node\" (its centre), [x, y], or a port plus an offset {\"at\": \"node.port\", \"dx\": 40, \"dy\": 0} (extend a strand past a port, keep a column without copying numbers). route: smooth (default: a centripetal spline through the waypoints, leaving and arriving along directed ports), straight, curved (a bowed arc between two ends; bow > 0 bends to the right of travel, < 0 to the left; for a clockwise cycle, negative bows sweep outside), free (A* through the free space of the scene field) or auto (the best of straight, both bows and free by length, turning and clearance). avoid:true nudges the route out of other elements' ink keeping 'clear' units (default 14); obstacles are elements at or above the ends' z, not backgrounds, connectors or the ends themselves. trimToInk (default true) stops the strand at the end elements' ink (trimGap). class picks the brush from the style sheet (strand, mrna, codon.1-4, polya, dna, peptide, peptide.1-5, membrane, flow, flow.proposed, link) and style {} overrides any key (width, tick, spacing, bead, gap, period, head, ends, side, accent, dash, fill…). under [ids] hides the stretches that pass under those elements (threading); a strand at higher z crossing it opens a knockout gap in it; ranges colour stretches (codons under the E/P/A sites, a poly(A) tail). It re-tracks when its ends or vias move (scene_retrack, instance_update) and answers ports start, end and @t (fraction along, facing its left). Returns JSON {strand, instance, route, length, from, to, clearance}.",
+      "inputSchema": {
+        "properties": {
+          "avoid": {
+            "type": "boolean"
+          },
+          "bow": {
+            "type": "number"
+          },
+          "class": {
+            "type": "string"
+          },
+          "clear": {
+            "type": "number"
+          },
+          "from": {},
+          "id": {
+            "type": "string"
+          },
+          "lead": {
+            "type": "number"
+          },
+          "ranges": {
+            "description": "stretches in other classes: {t0, t1} fractions or {at: \"node.port\", length} centred under a port; class; style; replace (hide the strand's own brush there, e.g. a poly(A) tail); codon colours overlay the strand's own marks exactly",
+            "type": "array"
+          },
+          "route": {
+            "enum": [
+              "smooth",
+              "straight",
+              "curved",
+              "free",
+              "auto"
+            ],
+            "type": "string"
+          },
+          "style": {
+            "type": "object"
+          },
+          "to": {},
+          "trimGap": {
+            "type": "number"
+          },
+          "trimToInk": {
+            "type": "boolean"
+          },
+          "under": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "via": {
+            "type": "array"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "scene_strand"
+    },
+    {
+      "description": "Ask the scene field where the ink is: the figure's obstacles (elements with z ≥ zFloor, default 0, minus connectors, strands, zones and 'exclude' ids) rendered to a grid of 'cell' units (default 2). 'points': [[x,y],…] → clearance (distance to the nearest ink; null when nothing is left to keep clear of, or the point is off the canvas) and whether it is on ink. 'spot': {near: \"node.port\" | [x,y], w, h, maxR} → the centre of the nearest place a w × h box fits with the least ink (inkArea 0 = clean), searched outward to maxR. Use it to place labels, insets or legends in free space.",
+      "inputSchema": {
+        "properties": {
+          "cell": {
+            "type": "number"
+          },
+          "exclude": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "points": {
+            "type": "array"
+          },
+          "spot": {
+            "type": "object"
+          },
+          "zFloor": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "name": "field_query"
+    },
+    {
+      "description": "Dock a component onto a placed element by aligning FRAMES (a port's position plus its facing). The component's 'port' lands 'gap' units out from 'to'.'toPort' along that port's facing. rotate:true also turns the component so its port faces against the target's facing (mate 'oppose', default: a tRNA's anticodon into an A site, a factor's pocket onto a surface) or along it (mate 'align'); without rotate the component keeps 'rot', so its text stays upright. toPort may be a custom port, a box anchor (edge anchors face outward: dock a label with port 's' onto a target's 'n') or a surface port 'part@deg' / '@deg' of a form component. 'to' is a scene node or canvas instance. Returns JSON {node, instance, at, rot}.",
+      "inputSchema": {
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "gap": {
+            "type": "number"
+          },
+          "mate": {
+            "enum": [
+              "oppose",
+              "align"
+            ],
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "opacity": {
+            "type": "number"
+          },
+          "port": {
+            "type": "string"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "rotate": {
+            "type": "boolean"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "to": {
+            "type": "string"
+          },
+          "toPort": {
+            "type": "string"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "component",
+          "port",
+          "to",
+          "toPort"
+        ],
+        "type": "object"
+      },
+      "name": "scene_attach"
+    },
+    {
+      "description": "Export the figure at its printed size: with a page frame (page journal=… width=…) the page's width in mm, else the figure's units as CSS pixels (96 to the inch). pdf: the page at that size through Inkscape, fonts embedded as subsets, text kept as text (the fonts and page size checked with pdffonts and pdfinfo when present). png or tif: exactly dpi pixels per inch (default the page's dpi, else 300), the resolution recorded in the file; tif is LZW through ImageMagick. pptx: one PowerPoint slide of the printed size, every element a group named by its document path, rectangles, ellipses and lines as PowerPoint's own shapes, other outlines as custom shapes with their curves, every text a text box of live text (runs, lines, super and subscripts kept, placed where LLVG draws it), pictures with their own pixels; what has no PowerPoint form (a mask, a clip that cuts, a pattern, a filter other than the drop shadow) becomes a picture of itself and the reply names it; check:true then opens the file with LibreOffice and compares its page with the figure (ink distance in points, words read back; LibreOffice's page is kept beside the file as .office.png). Returns the size, what was made, and the path.",
+      "inputSchema": {
+        "properties": {
+          "check": {
+            "description": "pptx: open the file with LibreOffice and compare it with the figure",
+            "type": "boolean"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "format": {
+            "enum": [
+              "pdf",
+              "png",
+              "tif",
+              "pptx"
+            ],
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "canvas_export"
+    },
+    {
+      "description": "Build a WHOLE FIGURE from a FIGURE DOCUMENT (structure and relations, no coordinates) and get the render and lint in one call; the document replaces the canvas and style sheet (correct it with figure_patch). One statement per line, // comments, a line ending in : opens an indented block, \\n in a string breaks a line. TOP: figure W H [theme= minpt=6 print=170 background=white|none|#hex callouts=joint|greedy title=\"…\" alt=\"…\" provenance=full|hash|none] (title and alt: the SVG's <title> and <desc>, the authors' words; provenance: what the SVG's metadata records, see figure_describe) | reference \"picture.png\" [region=x,y,w,h show=side|under|none opacity=0.35 ocr=on|off] (the sketch or published figure this one is drawn from: never drawn into it; every build compares the figure with it, the reply's reference block gives the ink covered both ways, the regions missing and extra, the labels found and the type scale, and the image becomes the picture beside the figure, or under it; see reference_read and figure_compare) | style CLASS key=value (fontFamily= for text classes; light=-135 lights every soft class) | define NAME \"summary\": + grammar. FRAMES: page [journal=nature width=single|1.5|double|MM height=MM|full letters=upper|lower|paren|none dpi=300] (the top frame of a journal figure, see PAGES) | panel [titlealign= titleclass= letter= alt=] | column | row | lane | flow [track=] | cluster | ring | sectors radius= [arrows fit] with sector \"TITLE\": blocks. LEAVES (NAME = ...): node \"label\" pill|hexagon|oval|box|round CLASS [w= h= padx= pady=] | mark \"m^{6}A\" | rna len= [hairpin T \"((..))\"] | text \"**rich** {#hex:colour}\" | chart [x=categories xtitle= ytitle= ymin= ymax= ystep= track= data=file.csv xlog ylog xrot=45 ztitle=]: + series lines (bars NAME y=… [err=] | line | points | area | hist values= | density values= | trace walk=N | box values= [by= whiskers= points mean] | violin values= [by= inner=] | heat values= rows= [scale=viridis|greys|blues|diverging zmin= zmax= centre= labels]) and sig A B p=0.003 [show=p] (a significance bracket) | legend CHART [only= title= dir=] | image \"file.png|svg\" width= [pixelsize=0.2 unit=um|nm|mm] | inset from=IMAGE region=x,y,w,h [zoom=2] | asset ID|\"words\" width= | any recipe [width= height= scale=] | form: | space; any leaf takes rot=DEG, anything in a column level=NAME (lines up across columns). POSITIONS against earlier siblings: right-of|left-of|above|below NAME[.port] [gap= align=] | at NAME.port [pin=] | on NAME at T | dock NAME.port; dx= dy=. RELATIONS after layout (names, not ids): arrow A -> B[, C …] (a fork) | arrow A, B -> C (a merge) | arrow A -| B (inhibition) [route=straight|smooth|curved|elbow|auto end=head|tee|dot|none start= dash] | strand CLASS from= to= [via= under=]: + range lines | callout \"title\" \"body\" on NAME[.port] | zone around A B [fill=none dash] | scalebar LENGTH on IMAGE [unit= at=bottom-right colour=white|ink label=\"…\"|none] | expect A B. The COMPOSITION PASS decides what the document leaves open (fitted sectors, callouts placed together, labels settled, type held at minpt) and says so in 'compose'. Declared contacts lint as expected-contact info; a pin (at, on, dock) only where it lands: a pinned label that another element's drawn ink meets elsewhere is a text-collision. CHARTS: with categories (x=a,b,c) a chart takes bars and line/points/area with one y per category (hist, density and trace need a numeric x); what an explicit axis range cuts is warned; a legend finds its chart as any name is found (from its frame outward, before or after it). Box and violin series take by= (the category of each value) on a chart with categories, or stand one per series with no x=; a heat map is a chart of its own (rows= down, the categories across, a colour bar titled ztitle=); xlog/ylog take values above 0 and tick the decades; sig A B p= draws a bracket with stars (**** below 0.0001, *** 0.001, ** 0.01, * 0.05, else ns) over the data, stacked, the y axis making room unless ymax= fixes it. An imported SVG is made inert (scripts, handlers, outside references removed and warned). PAGES (2.4): page journal=nature width=double: at the top of a figure auto auto document makes the figure that journal's printed width (96 units to the inch; the table knows bioinformatics, bioinformatics-advances, nature, nature-communications, cell, plos, elife, science, pnas, each with its source; without a journal, width= in mm), letters its top panels in the journal's style (letter= names one; a panel in a page draws no box), takes the journal's type floor, and lints what it asks (line-too-thin, image-resolution, page-too-tall; or minline= mindpi= maxheight= of your own); the reply carries page {widthMm, heightMm, dpi, journal}, and canvas_export prints at that size. A picture with pixelsize= takes a scalebar (its length computed from the pixels) and an inset (a region cut from its own pixels, boxed on the picture). Errors carry line and column; nothing changes on a failed build. Returns JSON {figure, statements, leaves, frames, relations, ms, attempts, compose, warnings, nodes (path → node id), lint} + the PNG (render:false to skip; dpi, out; base = where relative file names start). The llvg skill has the full reference.",
+      "inputSchema": {
+        "properties": {
+          "base": {
+            "description": "the directory relative image/asset/data file names start from",
+            "type": "string"
+          },
+          "doc": {
+            "type": "string"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "minPt": {
+            "type": "number"
+          },
+          "out": {
+            "type": "string"
+          },
+          "printWidthMm": {
+            "type": "number"
+          },
+          "render": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "doc"
+        ],
+        "type": "object"
+      },
+      "name": "figure_build"
+    },
+    {
+      "description": "Correct the current figure by editing its document: edits = [{old, new}, …] exact-text replacements applied in order (each old must occur exactly once in the current document), then the whole figure is rebuilt and returned like figure_build, plus changed {moved, redrawn, added, removed, renumbered}: the elements whose position or drawing changed, so you can check that a correction stayed local (an element is followed by its statement: when an inserted unnamed frame shifts the ids of same-named elements after it, renumbered lists old → new). Everything reflows (a longer label pushes its flow along). Nothing changes if the patched document has errors.",
+      "inputSchema": {
+        "properties": {
+          "dpi": {
+            "type": "number"
+          },
+          "edits": {
+            "items": {
+              "properties": {
+                "new": {
+                  "type": "string"
+                },
+                "old": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "old",
+                "new"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "minPt": {
+            "type": "number"
+          },
+          "out": {
+            "type": "string"
+          },
+          "printWidthMm": {
+            "type": "number"
+          },
+          "render": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "edits"
+        ],
+        "type": "object"
+      },
+      "name": "figure_patch"
+    },
+    {
+      "description": "Return the current figure document (the source of truth of a figure built with figure_build / figure_patch), followed by a comment listing anything other tools changed since (moved, added or removed instances), which the document does not contain and a rebuild would discard. Use it after a context compaction, before a figure_patch, or to save the figure beside its brief.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "figure_dump"
+    },
+    {
+      "description": "Read a picture a figure is to be drawn from (a sketch, photographed or scanned, or a published figure) before writing its document: its size and resolution, its background and main colours with their shares of the page, the words tesseract reads in it in lines top to bottom with their places (fractions of the picture), panel letters (A, B, … in sequence), the size of its labels as a font size in figure units (the median and the quartiles), and a seed document to start from: figure W auto, reference \"file\", the type size as style lines, and the colours and the labels as comments (OCR slips marked ?). The structure is yours to write: frames, leaves and relations, by what the picture shows. file is a PNG, JPEG, GIF or SVG; base is where a relative name starts (else the document's base); ocr:false skips the words. The picture never enters a figure.",
+      "inputSchema": {
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "ocr": {
+            "type": "boolean"
+          },
+          "region": {
+            "description": "[x, y, w, h] in the picture's pixels: one panel of a figure, or the figure without its printed legend",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "reference_read"
+    },
+    {
+      "description": "Compare the current figure with a picture: the document's own reference (reference \"picture.png\" in the document) or file. The figure is fitted onto the picture (one uniform scale and a shift, matching the two drawings' ink); the reply gives coverage (the share of the picture's ink that has the figure's ink within 1 % of the picture's diagonal, and the other way), missing (regions of the picture the figure lacks, where they are, with the picture's words there), extra (the figure's ink the picture lacks, with the elements there by document path), labels (the picture's words read by tesseract, found in the figure's text allowing OCR slips, and those missing), type (the picture's labels over the figure's, measured on the words both show, with the change to make) and the image: show side (the picture beside the figure, the default) or under (the picture ghosted under the figure, missing regions boxed red and extra blue). out writes the image; ocr:false skips labels and type (faster). figure_build and figure_patch do this on every build when the document names a reference; canvas_render_debug then shows the picture under the debug drawing.",
+      "inputSchema": {
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "dpi": {
+            "type": "number"
+          },
+          "file": {
+            "type": "string"
+          },
+          "ocr": {
+            "type": "boolean"
+          },
+          "opacity": {
+            "type": "number"
+          },
+          "out": {
+            "type": "string"
+          },
+          "region": {
+            "description": "[x, y, w, h] in the picture's pixels (default: the document's own region=)",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "show": {
+            "enum": [
+              "side",
+              "under"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "figure_compare"
+    },
+    {
+      "description": "Say what the current figure shows, from its document and its values (never its pixels). Returns JSON: alt (the alt text the saved SVG's <desc> and the PowerPoint slide carry: the document's own figure … alt=\"…\" when given, else the draft without placeholders); altDraft (panel by panel: each chart's kind, axes, series and how they run, from their values, and its brackets with stars and p values; each picture with its scale bar and insets; the diagram's labels, arrows, forks, merges and inhibitions; cycles, sequences, callouts; what only the authors can say left in brackets, e.g. [what the picture shows]); description (everything: each element with its label and document path, every value, every relation); legend (a draft in a journal's form: Figure [N], a sentence per panel, the conventions as drawn: bars and error bars, the quartiles and whiskers of box plots, violin bandwidths, histogram bins, log axes, heat map scales, a generated trace flagged as schematic, scale bars, insets, the significance levels used, arrows ending in a bar as inhibition; with [n], [SD or SEM], [test], [meaning] to fill); placeholders (every bracket to fill); provenance (the generator, the document's SHA-256 and size, each file the build read with its role, bytes, SHA-256 and pixels, the icons' credits). format:\"markdown\" returns the same as one Markdown text; out writes that Markdown to a file. In the document: figure … title=\"…\" (the SVG's <title>, the legend's title) alt=\"…\" (the authors' alt text) provenance=full|hash|none (what the SVG's metadata carries: the document and the files' checksums, the checksums only, or neither) and panel … alt=\"…\" (a panel's own sentence).",
+      "inputSchema": {
+        "properties": {
+          "format": {
+            "enum": [
+              "json",
+              "markdown"
+            ],
+            "type": "string"
+          },
+          "out": {
+            "description": "also write the Markdown report to this file",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "figure_describe"
+    }
+  ]
+}

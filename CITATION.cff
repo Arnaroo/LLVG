@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use LLVG, please cite the software (the Zenodo DOI below) and, once it is published, the paper that describes and evaluates it (preferred-citation, to be added)."
+title: "LLVG: LLM-assisted Layered Vector Graphics for scientific figures"
+abstract: >
+  LLVG is an engine and MCP server that lets an AI agent draw editable,
+  publication-ready scientific figures. The agent writes a short figure
+  document of structure and relations, with no coordinates; a deterministic
+  engine lays it out, composes it, renders it as strict SVG 1.1 with text
+  kept as text, and measures the result (lint, a debug overlay, a comparison
+  with a reference picture), so the agent corrects from measurements rather
+  than by looking. Data panels are drawn from the values, pictures and
+  open-licence icons are leaves of the document, a page frame applies a
+  journal's printed width and limits, and the figure exports as PDF, PNG,
+  TIFF or a PowerPoint slide of native shapes and live text, with an alt
+  text, a draft legend and its provenance written from the document.
+type: software
+version: "2.8.2"
+date-released: "2026-10-26"
+license: CC-BY-NC-ND-4.0
+license-url: "https://github.com/Arnaroo/LLVG/blob/main/LICENSING.md"
+url: "https://github.com/Arnaroo/LLVG"
+repository-code: "https://github.com/Arnaroo/LLVG"
+keywords:
+  - scientific figures
+  - vector graphics
+  - SVG
+  - Model Context Protocol
+  - AI agents
+  - large language models
+  - molecular biology
+  - data visualisation
+  - D language
+authors:
+  - family-names: Shirokikh
+    given-names: Nikolay E.
+    orcid: "https://orcid.org/0000-0001-8249-358X"
+    affiliation: "The Australian Centre for RNA Therapeutics in Cancer (ACRTC), School of Human Sciences, The University of Western Australia, Perth, WA 6009, Australia"
+    email: "nikolay.shirokikh@uwa.edu.au"
+  - family-names: Cleynen
+    given-names: Alice
+    orcid: "https://orcid.org/0000-0001-8083-0204"
+    affiliation: "IRL FAMSI (France Australia Mathematical Sciences and Interactions), CNRS and The Australian National University International Research Laboratory, Canberra, ACT, Australia"
+    email: "alice.cleynen@cnrs.fr"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.CONCEPTDOI"
+    description: "Zenodo concept DOI (all versions; resolves to the latest release)"
+  - type: doi
+    value: "10.5281/zenodo.VERSIONDOI"
+    description: "Zenodo DOI for LLVG 2.8.2 'Bewick' (this release)"

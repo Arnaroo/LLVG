@@ -1,0 +1,55 @@
+LLVG: licence
+=============
+
+Copyright (C) The authors at Biocodecs
+
+The pre-compiled LLVG binaries (the llvg executables under bin/, the files
+attached to the GitHub releases and the Zenodo deposit) are licensed under
+the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+International License (CC-BY-NC-ND-4.0):
+
+    https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+Summary of terms (NOT a substitute for the full license text above):
+
+* Attribution: you must give appropriate credit, provide a link
+  to the license, and indicate if changes were made.
+
+* NonCommercial: you may not use the binaries for commercial
+  purposes without a separate commercial license (see below).
+
+* NoDerivatives: if you remix, transform, or build upon the
+  binaries, you may not distribute the modified material.
+
+Development of this tool was supported by UWA and CNRS. For commercial use
+or other licensing opportunities, please contact UWA and CNRS.
+
+Companies can try the tool for non-commercial purposes for 2 weeks, after
+which the use will default to commercial and licensing must be sought.
+
+The LLVG D source code is NOT distributed with these binaries and is held
+under a separate proprietary license. The binaries contain the D runtime
+and standard library of LDC 1.43.0 (Boost Software License 1.0), which
+include zlib 1.3.1 (the zlib license). The C libraries they load at run
+time (librsvg, cairo, GLib and the C library) are the operating system's
+on Linux and are not distributed here; the macOS package carries its own
+copies under lib/, each under its own license: the package's
+THIRD_PARTY_LICENSES.txt names every one, with its version, license and
+source, and gives the license texts.
+
+A figure made with LLVG belongs to whoever made it, under whatever terms
+they choose: the NoDerivatives clause concerns the binaries, not their
+output.
+
+The other parts of this repository are licensed separately; LICENSING.md
+has the table.
+
+* MIT (LICENSES/MIT.md): the MCP interface as the binary emits it (spec/),
+  the installer and the helper scripts (install.sh, tools/) and the asset
+  index with its scripts (index/).
+
+* CC BY 4.0 (LICENSES/CC-BY-4.0.md): the figure language reference
+  (skill/SKILL.md) and the other written documentation.
+
+* The icon collections of the asset bundle keep their own licenses, listed
+  in ATTRIBUTIONS.md.

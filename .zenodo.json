@@ -1,0 +1,34 @@
+{
+  "title": "LLVG: LLM-assisted Layered Vector Graphics for scientific figures",
+  "upload_type": "software",
+  "description": "<p>LLVG is an engine and MCP (Model Context Protocol) server that lets an AI agent draw editable, publication-ready scientific figures. The agent writes a short figure document of structure and relations, with no coordinates; a deterministic engine lays it out, composes it, renders it as strict SVG 1.1 with text kept as text, and measures the result (lint, a debug overlay, a comparison with a reference picture), so the agent corrects from measurements rather than by looking. Data panels are drawn from the values, pictures and open-licence icons are leaves of the document, a page frame applies a journal's printed width and limits, and the figure exports as PDF, PNG, TIFF or a PowerPoint slide of native shapes and live text, with an alt text, a draft legend and its provenance written from the document.</p><p>This deposit holds release 2.8.2 \"Bewick\" (2026-10-26): the binaries for Linux x86-64 (an AVX2 build and a baseline build) and macOS arm64 under CC BY-NC-ND 4.0; the MCP tool specification, the installer and the client script under MIT; the figure language reference and the documentation under CC BY 4.0; and the asset bundle (11,658 open-licence icons and silhouettes with their per-file licences and the search index). The engine's source code is closed and available to editors and reviewers on request. See LICENSING.md in the repository.</p>",
+  "creators": [
+    {
+      "name": "Shirokikh, Nikolay E.",
+      "affiliation": "The Australian Centre for RNA Therapeutics in Cancer (ACRTC), School of Human Sciences, The University of Western Australia, Perth, Australia",
+      "orcid": "0000-0001-8249-358X"
+    },
+    {
+      "name": "Cleynen, Alice",
+      "affiliation": "IRL FAMSI (France Australia Mathematical Sciences and Interactions), CNRS and The Australian National University, Canberra, Australia",
+      "orcid": "0000-0001-8083-0204"
+    }
+  ],
+  "license": "cc-by-nc-nd-4.0",
+  "access_right": "open",
+  "version": "2.8.2",
+  "language": "eng",
+  "keywords": [
+    "scientific figures", "vector graphics", "SVG", "Model Context Protocol",
+    "AI agents", "large language models", "molecular biology", "data visualisation", "D language"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Arnaroo/LLVG",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Binaries: CC BY-NC-ND 4.0. Specification and scripts: MIT. Documentation: CC BY 4.0. Third-party icon collections in the asset bundle keep their own licences (ATTRIBUTIONS.md). The D source of the engine is not deposited."
+}
