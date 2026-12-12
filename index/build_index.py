@@ -159,7 +159,7 @@ def main():
     # empty one, nor by one less than half its size.
     if not files:
         sys.exit("no assets found under Primitives/ or Clipart/: nothing indexed, the existing index is kept.\n"
-                 "The icon collections are a separate download (llvg-assets-<version>.tar.gz on the Zenodo record): "
+                 "The icon collections are a separate download (llvg-assets-<version>.tar.gz on the release page): "
                  "unpack it beside index/ and run this again.")
     if os.path.exists(DB):
         try:

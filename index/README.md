@@ -2,7 +2,7 @@
 
 A searchable index of the asset library (`Primitives/`, and `Clipart/` where it exists).
 In the public release the SVG collections are a separate download, the asset bundle
-`llvg-assets-<version>.tar.gz` on the Zenodo record: `assets.db` ships in the
+`llvg-assets-<version>.tar.gz` on the release page: `assets.db` ships in the
 repository and `asset_search` works from it alone; `asset_place` needs the files.
 Unpack the bundle so that `Primitives/` sits beside `index/`, or point `LLVG_ASSETS`
 at the directory holding both.

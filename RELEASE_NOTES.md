@@ -26,7 +26,7 @@ engine lays it out, renders it as strict SVG 1.1 with text kept as text, and mea
 | `llvg-2.8.2-macos-arm64.tar.gz` | macOS 26 or newer, Apple Silicon |
 | `llvg-assets-2.8.2.tar.gz` | the icon collections that `asset_place` draws from |
 
-Verify with `sha256sum -c SHA256SUMS`. Install with `bash install.sh`; the README has the rest.
+Verify with `sha256sum -c SHA256SUMS --ignore-missing`. Install with `bash install.sh`; the README has the rest.
 On macOS the system's font engine measures the text, so a document can lay out slightly
 differently than on Linux (`docs/BUILD_MACOS.md`).
 

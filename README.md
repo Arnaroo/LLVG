@@ -21,7 +21,7 @@ written from the document.
 | **Platforms** | Linux x86-64 (an AVX2 build and a baseline build); macOS 26 or newer on Apple Silicon |
 | **Interface** | a Model Context Protocol server (`llvg --mcp`, 64 tools) and a command line |
 | **Licences** | binaries CC BY-NC-ND 4.0; specification and scripts MIT; documentation CC BY 4.0 ([LICENSING.md](LICENSING.md)) |
-| **Cite** | [CITATION.cff](CITATION.cff); Zenodo DOI 10.5281/zenodo.VERSIONDOI |
+| **Cite** | [CITATION.cff](CITATION.cff) |
 
 The engine's source is closed and available to editors and reviewers on
 request. Everything an agent or a person touches is here: the interface and
@@ -124,7 +124,7 @@ CITATION.cff, .zenodo.json, RELEASE_NOTES.md, LICENSE, LICENSES/, LICENSING.md
 **The asset bundle.** `asset_search` works from `index/assets.db` alone;
 `asset_place` needs the SVG files, which are 485 MB across five collections
 (Bioicons, Lucide, Bootstrap Icons, PhyloPic, Twemoji). They are a separate
-download from the Zenodo record (`llvg-assets-2.8.2.tar.gz`): unpack it in this
+download from the release page (`llvg-assets-2.8.2.tar.gz`): unpack it in this
 directory so that `Primitives/` sits beside `index/`, or point `LLVG_ASSETS` at
 the directory that holds both. Each icon keeps its own licence, recorded per
 file in the index; `asset_search` filters by licence class and `asset_place`
